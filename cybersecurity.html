@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cybersecurity Solutions - Cloudrigade Technologies</title>
-    <meta name="description" content="Advanced cybersecurity solutions with threat detection, vulnerability assessments, and compliance management for Indian businesses.">
+    <title>Cybersecurity Solutions - Cloudrigade Technologies | Proactive Threat Defense & Compliance</title>
+    <meta name="description" content="Protect your business from evolving cyber threats with Cloudrigade's comprehensive cybersecurity services. We provide proactive threat detection, vulnerability management, and robust compliance solutions.">
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -22,14 +20,19 @@
         :root {
             --primary-blue: #1B2951;
             --secondary-blue: #2B3E75;
-            --accent-pink: #E91E63;
-            --accent-gradient: linear-gradient(135deg, #E91E63, #FF6B9D);
+            --accent-pink: #FF1493;
+            --bright-blue: #00BFFF;
+            --brand-gradient: linear-gradient(135deg, #FF1493, #00BFFF);
+            --accent-gradient: linear-gradient(135deg, #FF1493, #FF6B9D);
             --white: #FFFFFF;
             --light-gray: #F8F9FA;
             --text-gray: #6C757D;
             --border-gray: #E9ECEF;
             --success-green: #28a745;
-            --warning-red: #dc3545;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -37,100 +40,241 @@
             line-height: 1.6;
             color: var(--primary-blue);
             overflow-x: hidden;
+            font-weight: 400;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
 
         /* Header Styles */
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            box-shadow: 0 2px 30px rgba(27, 41, 81, 0.15);
+            background: var(--white);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
             transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-gray);
         }
 
         .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 0;
+            padding: 0.8rem 0;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 1px;
         }
 
-        .logo-icon {
-            width: 45px;
-            height: 45px;
+        .custom-logo {
+            height: 75px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            transition: all 0.3s ease;
         }
 
-        .logo-icon svg {
-            width: 100%;
-            height: 100%;
+        .custom-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
         }
 
         .logo-text {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: var(--accent-gradient);
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--brand-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             text-decoration: none;
+            letter-spacing: 1px;
+            line-height: 1;
         }
 
         .logo-tagline {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-gray);
-            margin-top: -5px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 1px;
         }
 
         .nav-menu {
             display: flex;
             list-style: none;
             align-items: center;
-            gap: 2rem;
+            gap: 2.5rem;
+        }
+
+        .nav-menu li {
+            position: relative;
         }
 
         .nav-menu a {
             text-decoration: none;
             color: var(--primary-blue);
             font-weight: 500;
-            transition: color 0.3s ease;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
         }
 
         .nav-menu a:hover {
             color: var(--accent-pink);
         }
 
+        /* Services Dropdown */
+        .services-dropdown {
+            position: relative;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 300px;
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 1px solid var(--border-gray);
+            padding: 1rem 0;
+        }
+
+        .services-dropdown:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown a:hover {
+            background: var(--light-gray);
+            color: var(--accent-pink);
+            padding-left: 25px;
+        }
+
+        .dropdown a i {
+            width: 20px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .coming-soon-badge {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #0066cc, #00bcd4);
+        }
+
         .cta-button {
-            background: var(--accent-gradient);
+            background: var(--brand-gradient);
             color: var(--white);
             padding: 12px 24px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 0.9rem;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+            white-space: nowrap;
         }
 
         .cta-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.4);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            padding: 10px;
+            z-index: 1000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: pulse-whatsapp 2s infinite;
+            width: 42px;
+            height: 42px;
+        }
+
+        .whatsapp-float:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            color: white;
+            text-decoration: none;
+        }
+
+        .whatsapp-float i {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
         }
 
         /* Service Hero Section */
@@ -139,12 +283,14 @@
                 rgba(27, 41, 81, 0.95) 0%, 
                 rgba(43, 62, 117, 0.95) 50%, 
                 rgba(233, 30, 99, 0.85) 100%),
-                url('https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+                url('https://images.unsplash.com/photo-1544465541-10c37825b412?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
             color: var(--white);
-            padding: 140px 0 100px;
+            padding: 150px 0 120px;
             position: relative;
+            overflow: hidden;
         }
 
         .service-hero::before {
@@ -158,781 +304,1051 @@
             opacity: 0.4;
         }
 
-        .hero-content {
+        .service-hero-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            gap: 5rem;
             align-items: center;
             position: relative;
             z-index: 2;
         }
 
-        .hero-text h1 {
+        .service-hero-text h1 {
             font-family: 'Poppins', sans-serif;
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
         }
 
-        .hero-text p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
+        .service-hero-text p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
             opacity: 0.95;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .btn-primary {
-            background: var(--accent-gradient);
+            background: var(--brand-gradient);
             color: var(--white);
-            padding: 16px 32px;
+            padding: 18px 36px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 1.1rem;
             transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
-            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            padding: 18px 36px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.5);
+            color: var(--white);
         }
 
-        .security-stats {
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            border-color: var(--white);
+        }
+
+        .service-hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cloud-platforms {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 2rem;
-            margin-top: 2rem;
         }
 
-        .stat-item {
-            text-align: center;
+        .platform-card {
             background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
         }
 
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
+        .platform-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .platform-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.9;
+        .platform-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
         }
 
-        /* Threat Landscape Section */
-        .threat-landscape {
-            padding: 100px 0;
-            background: var(--white);
+        /* Section Styles */
+        .section {
+            padding: 120px 0;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
         }
 
         .section-header h2 {
             font-family: 'Poppins', sans-serif;
-            font-size: 2.8rem;
+            font-size: 3rem;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             color: var(--primary-blue);
+            letter-spacing: 1px;
         }
 
         .section-header p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: var(--text-gray);
-            max-width: 700px;
+            max-width: 750px;
             margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 400;
         }
 
-        .threat-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .threat-card {
-            background: var(--light-gray);
-            padding: 2.5rem;
-            border-radius: 20px;
-            text-align: center;
-            position: relative;
-            transition: all 0.3s ease;
-            border-left: 5px solid var(--warning-red);
-        }
-
-        .threat-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        }
-
-        .threat-card i {
-            font-size: 3rem;
-            color: var(--warning-red);
-            margin-bottom: 1rem;
-        }
-
-        .threat-card h4 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--primary-blue);
-        }
-
-        /* Security Solutions Section */
-        .security-solutions {
-            padding: 100px 0;
+        /* Features Section */
+        .features-section {
             background: var(--light-gray);
         }
 
-        .solutions-grid {
+        .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 2.5rem;
-            margin-top: 3rem;
         }
 
-        .solution-card {
+        .feature-card {
             background: var(--white);
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+            border-radius: 24px;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            border: 1px solid var(--border-gray);
         }
 
-        .solution-card::before {
+        .feature-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             height: 5px;
-            background: var(--accent-gradient);
+            background: var(--brand-gradient);
         }
 
-        .solution-card:hover {
+        .feature-card:hover {
             transform: translateY(-15px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 20, 147, 0.2);
         }
 
-        .solution-icon {
-            width: 70px;
-            height: 70px;
-            background: var(--accent-gradient);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .solution-icon i {
-            font-size: 1.8rem;
-            color: var(--white);
-        }
-
-        .solution-card h3 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--primary-blue);
-        }
-
-        .solution-card p {
-            color: var(--text-gray);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-        }
-
-        .solution-features {
-            list-style: none;
-        }
-
-        .solution-features li {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 0.8rem;
-            font-size: 0.95rem;
-        }
-
-        .solution-features i {
-            color: var(--success-green);
-            font-size: 1rem;
-        }
-
-        /* Compliance Section */
-        .compliance-section {
-            padding: 100px 0;
-            background: var(--primary-blue);
-            color: var(--white);
-        }
-
-        .compliance-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .compliance-text h2 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-        }
-
-        .compliance-standards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-
-        .standard-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: 15px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .standard-item i {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            background: var(--accent-gradient);
+        .feature-card i {
+            font-size: 3.5rem;
+            background: var(--brand-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            margin-bottom: 2rem;
         }
 
-        .standard-item h4 {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Pricing Section */
-        .pricing-section {
-            padding: 100px 0;
-            background: var(--white);
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .pricing-card {
-            background: var(--white);
-            border: 2px solid var(--border-gray);
-            border-radius: 25px;
-            padding: 2.5rem;
-            text-align: center;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .pricing-card.featured {
-            border-color: var(--accent-pink);
-            transform: scale(1.05);
-        }
-
-        .pricing-card.featured::before {
-            content: 'Most Popular';
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--accent-gradient);
-            color: var(--white);
-            padding: 8px 25px;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .pricing-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .plan-name {
+        .feature-card h3 {
             font-family: 'Poppins', sans-serif;
             font-size: 1.6rem;
             font-weight: 600;
+            margin-bottom: 1.5rem;
             color: var(--primary-blue);
-            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
         }
 
-        .plan-price {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .plan-period {
+        .feature-card p {
             color: var(--text-gray);
-            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
         }
 
-        .plan-features {
-            list-style: none;
-            margin-bottom: 2rem;
-            text-align: left;
+        /* Benefits Section */
+        .benefits-section {
+            background: var(--white);
         }
 
-        .plan-features li {
-            padding: 0.8rem 0;
-            border-bottom: 1px solid var(--border-gray);
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            position: relative;
         }
 
-        .plan-features li:last-child {
-            border-bottom: none;
+        .benefit-icon::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgba(255, 20, 147, 0.2);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
         }
 
-        .feature-check {
-            color: var(--success-green);
+        .benefit-icon i {
+            font-size: 2rem;
+            color: var(--white);
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .benefit-item h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
             font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .benefit-item p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Process Section */
+        .process-section {
+            background: var(--light-gray);
+            position: relative;
+        }
+
+        .process-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="process-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(27,41,81,0.03)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23process-grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-step {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid var(--border-gray);
+            text-align: center;
+        }
+
+        .process-step:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 20, 147, 0.2);
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--brand-gradient);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .process-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .process-icon i {
+            font-size: 2rem;
+            color: var(--white);
+            z-index: 2;
+            position: relative;
+        }
+
+        .process-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .process-content p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
         }
 
         /* CTA Section */
         .cta-section {
-            padding: 100px 0;
-            background: var(--light-gray);
+            background: var(--white);
             text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         .cta-content h2 {
             font-family: 'Poppins', sans-serif;
             font-size: 2.5rem;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             color: var(--primary-blue);
         }
 
         .cta-content p {
             font-size: 1.2rem;
-            margin-bottom: 2rem;
             color: var(--text-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: var(--brand-gradient);
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--accent-pink);
+            color: var(--accent-pink);
+        }
+
+        .cta-btn.secondary:hover {
+            background: var(--accent-pink);
+            color: var(--white);
         }
 
         /* Footer */
         footer {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 4rem 0 1rem;
+            background-color: #111;
+            color: #eee;
+            font-family: 'Inter', sans-serif;
+            padding: 60px 0 40px;
+        }
+
+        footer a {
+            color: #eee;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #FF1493;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
         }
 
         .footer-section h3 {
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+            color: #FFFFFF;
+            font-size: 1.4rem;
         }
 
         .footer-section ul {
             list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
         .footer-section ul li {
             margin-bottom: 0.8rem;
+            line-height: 1.4;
         }
 
         .footer-section ul li a {
             color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
             transition: color 0.3s ease;
+            font-size: 0.95rem;
         }
 
         .footer-section ul li a:hover {
-            color: var(--accent-pink);
+            color: #FF1493;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        .address-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 25px;
+            border-radius: 16px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .india-flag {
+            width: 24px;
+            height: 16px;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+
+        .address-header {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FF1493;
+            font-size: 1.1rem;
+        }
+
+        .map-link {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FF1493, #0A1628);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .map-link:hover {
+            background: linear-gradient(135deg, #FF1493, #FF6B9D);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, #FF1493, #0A1628);
+            border-color: #FF1493;
+            transform: translateY(-3px);
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 2rem;
+            padding-top: 2.5rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             opacity: 0.8;
+            font-size: 1rem;
         }
 
-        /* Responsive Design */
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
         @media (max-width: 768px) {
-            .hero-content,
-            .compliance-content {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                border-top: 1px solid var(--border-gray);
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-menu li {
+                margin: 0.5rem 0;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: var(--light-gray);
+                border-radius: 8px;
+                margin: 10px 20px;
+                min-width: auto;
+                display: none;
+            }
+
+            .services-dropdown.show-dropdown .dropdown {
+                display: block;
+            }
+
+            .service-hero-content {
                 grid-template-columns: 1fr;
                 text-align: center;
+                gap: 3rem;
             }
 
-            .hero-text h1 {
-                font-size: 2.2rem;
+            .service-hero-text h1 {
+                font-size: 2.5rem;
             }
 
-            .security-stats {
+            .service-hero-text p {
+                font-size: 1.2rem;
+            }
+
+            .cloud-platforms {
                 grid-template-columns: 1fr;
-            }
-
-            .compliance-standards {
-                grid-template-columns: 1fr;
-            }
-
-            .pricing-card.featured {
-                transform: none;
+                margin-top: 2rem;
             }
 
             .section-header h2 {
                 font-size: 2.2rem;
             }
+
+            .features-grid,
+            .benefits-grid,
+            .process-timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .whatsapp-float {
+                width: 35px;
+                height: 35px;
+                bottom: 8px;
+                right: 8px;
+                padding: 7px;
+            }
+
+            .whatsapp-float i {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .service-hero {
+                padding: 120px 0 100px;
+            }
+
+            .service-hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .service-hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .feature-card,
+            .process-step {
+                padding: 2rem;
+            }
+
+            .whatsapp-float {
+                width: 32px;
+                height: 32px;
+                bottom: 6px;
+                right: 6px;
+                padding: 5px;
+            }
+
+            .whatsapp-float i {
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header>
         <div class="container">
             <nav class="nav-container">
                 <div class="logo-container">
-                    <div class="logo-icon">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#E91E63;stop-opacity:1" />
-                                    <stop offset="100%" style="stop-color:#FF6B9D;stop-opacity:1" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M75 35c8.284 0 15 6.716 15 15 0 8.284-6.716 15-15 15H25c-8.284 0-15-6.716-15-15s6.716-15 15-15c0-11.046 8.954-20 20-20s20 8.954 20 20c5.523 0 10 4.477 10 10z" fill="url(#cloudGradient)" opacity="0.9"/>
-                            <path d="M45 25c-8.284 0-15 6.716-15 15 0 2.5.5 4.9 1.4 7.1C33.6 45.6 35.7 44 38.2 44h31.6c6.6 0 12-5.4 12-12s-5.4-12-12-12c-1.3 0-2.5.2-3.7.6C63.2 15.2 56.8 10 49 10c-7.8 0-14.2 5.2-17.1 12.4C30.6 23.2 29.4 24 28 24c-3.3 0-6 2.7-6 6s2.7 6 6 6h11c2.8-7.2 9.8-12 18-12z" fill="rgba(255,255,255,0.3)"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <a href="index.html" class="logo-text">CLOUDRIGADE</a>
+                    <img src="logo.png" alt="Cloudrigade Technologies Logo" class="custom-logo">
+                    
+                    <div class="logo-text-container">
+                        <div class="logo-text">CLOUDRIGADE</div>
                         <div class="logo-tagline">WHERE CLOUD MEETS CONFIDENCE</div>
                     </div>
                 </div>
-                <ul class="nav-menu">
+                <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="index.html#services">Services</a></li>
+                    <li class="services-dropdown">
+                        <a href="index.html#services">Services <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
+                        <div class="dropdown">
+                            <a href="cloud.html"><i class="fas fa-cloud"></i> Cloud Migration & Management</a>
+                            <a href="cybersecurity.html" style="background: var(--light-gray); color: var(--accent-pink);"><i class="fas fa-shield-alt"></i> Cybersecurity Solutions</a>
+                            <a href="devops-fintech.html"><i class="fas fa-code-branch"></i> DevOps & Automation</a>
+                            <a href="Data.html"><i class="fas fa-chart-line"></i> Data Analytics & AI</a>
+                            <a href="Digital.html"><i class="fas fa-mobile-alt"></i> Digital Transformation</a>
+                            <a href="IT-Enabled Services.html"><i class="fas fa-headset"></i> 24/7 IT Support</a>
+                            <a href="index.html#contact"><i class="fas fa-gamepad"></i> Management Games <span class="coming-soon-badge">Coming Soon</span></a>
+                            <a href="index.html#contact"><i class="fas fa-brain"></i> AION Software Suite <span class="coming-soon-badge ai-badge">Coming Soon</span></a>
+                        </div>
+                    </li>
                     <li><a href="index.html#pricing">Pricing</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                     <li><a href="index.html#contact" class="cta-button">Get Free Assessment</a></li>
                 </ul>
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
             </nav>
         </div>
     </header>
 
-    <!-- Service Hero Section -->
     <section class="service-hero">
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Advanced Cybersecurity Solutions</h1>
-                    <p>Protect your business with enterprise-grade security solutions including threat detection, vulnerability assessments, and compliance management tailored for Indian regulations.</p>
-                    <a href="#contact" class="btn-primary">Get Security Assessment</a>
+            <div class="service-hero-content">
+                <div class="service-hero-text">
+                    <h1>Proactive Cybersecurity & Digital Protection</h1>
+                    <p>Safeguard your business from evolving cyber threats with our comprehensive cybersecurity solutions. We provide robust defense, proactive threat detection, and seamless compliance management.</p>
+                    <div class="hero-buttons">
+                        <a href="index.html#contact" class="btn-primary">Request a Security Audit</a>
+                        <a href="#features" class="btn-secondary">Explore Services</a>
+                    </div>
                 </div>
-                <div class="security-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">99.9%</div>
-                        <div class="stat-label">Threat Detection Rate</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Security Monitoring</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Compliance Success</div>
+                <div class="service-hero-visual">
+                    <div class="cloud-platforms">
+                        <div class="platform-card">
+                            <i class="fas fa-fingerprint"></i>
+                            <h4>Threat Detection</h4>
+                        </div>
+                        <div class="platform-card">
+                            <i class="fas fa-lock"></i>
+                            <h4>Vulnerability Management</h4>
+                        </div>
+                        <div class="platform-card">
+                            <i class="fas fa-user-shield"></i>
+                            <h4>Identity & Access</h4>
+                        </div>
+                        <div class="platform-card">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <h4>Compliance</h4>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Threat Landscape Section -->
-    <section class="threat-landscape">
+    <section class="section features-section" id="features">
         <div class="container">
             <div class="section-header">
-                <h2>Today's Cybersecurity Threats</h2>
-                <p>Understanding the evolving threat landscape is crucial for protecting your business in 2025</p>
+                <h2>Our Comprehensive Cybersecurity Services</h2>
+                <p>We offer a full spectrum of security services to protect your digital assets, from the perimeter to the cloud, ensuring business continuity and data integrity.</p>
             </div>
-            <div class="threat-grid">
-                <div class="threat-card">
-                    <i class="fas fa-virus"></i>
-                    <h4>Ransomware Attacks</h4>
-                    <p>Sophisticated ransomware attacks targeting Indian businesses increased by 78% in 2024, making robust backup and recovery essential.</p>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Managed Threat Detection & Response (MDR)</h3>
+                    <p>Proactive monitoring and rapid response to cyber threats using advanced AI and machine learning to neutralize attacks before they cause damage.</p>
                 </div>
-                <div class="threat-card">
-                    <i class="fas fa-user-secret"></i>
-                    <h4>Insider Threats</h4>
-                    <p>Internal security breaches account for 34% of data incidents, requiring comprehensive employee monitoring and access controls.</p>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-bug"></i>
+                    <h3>Vulnerability Management & Penetration Testing</h3>
+                    <p>Systematic identification and remediation of security weaknesses. Our ethical hacking services test your defenses to uncover and fix vulnerabilities.</p>
                 </div>
-                <div class="threat-card">
-                    <i class="fas fa-envelope"></i>
-                    <h4>Phishing & Social Engineering</h4>
-                    <p>Email-based attacks remain the #1 attack vector, with 91% of cyberattacks beginning with a phishing email.</p>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-user-lock"></i>
+                    <h3>Identity & Access Management (IAM)</h3>
+                    <p>Securely manage user identities and access privileges. Implement multi-factor authentication (MFA) and single sign-on (SSO) to prevent unauthorized access.</p>
                 </div>
-                <div class="threat-card">
-                    <i class="fas fa-cloud"></i>
-                    <h4>Cloud Security Risks</h4>
-                    <p>Misconfigured cloud services lead to data exposures, with 68% of organizations experiencing cloud security incidents.</p>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-file-shield"></i>
+                    <h3>Cloud Security Posture Management (CSPM)</h3>
+                    <p>Automate security and compliance checks in your cloud environments (AWS, Azure, GCP) to prevent misconfigurations and enforce security policies.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-fingerprint"></i>
+                    <h3>Network & Endpoint Security</h3>
+                    <p>Protect your network and all connected devices (endpoints) with robust firewalls, intrusion prevention systems, and advanced endpoint detection and response (EDR).</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Data Privacy & Regulatory Compliance</h3>
+                    <p>Navigate complex compliance landscapes (GDPR, ISO 27001, PCI DSS) with expert guidance and automated solutions to ensure your business stays compliant and secure.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Security Solutions Section -->
-    <section class="security-solutions">
+    <section class="section benefits-section">
         <div class="container">
             <div class="section-header">
-                <h2>Comprehensive Security Solutions</h2>
-                <p>Multi-layered defense strategies to protect your business from every angle</p>
+                <h2>Why Choose Cloudrigade for Cybersecurity</h2>
+                <p>We combine deep technical expertise with a proactive, business-first approach to build a resilient and secure digital future for your organization.</p>
             </div>
-            <div class="solutions-grid">
-                <div class="solution-card">
-                    <div class="solution-icon">
-                        <i class="fas fa-shield-alt"></i>
+            <div class="benefits-grid">
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lock-open"></i>
                     </div>
-                    <h3>Network Security</h3>
-                    <p>Advanced firewall management, intrusion detection, and network monitoring to secure your perimeter.</p>
-                    <ul class="solution-features">
-                        <li><i class="fas fa-check"></i> Next-Generation Firewalls</li>
-                        <li><i class="fas fa-check"></i> Intrusion Detection & Prevention</li>
-                        <li><i class="fas fa-check"></i> Network Segmentation</li>
-                        <li><i class="fas fa-check"></i> VPN & Remote Access Security</li>
-                    </ul>
+                    <h3>Reduced Risk</h3>
+                    <p>Minimize the risk of data breaches, financial loss, and reputational damage with our proactive and comprehensive security posture.</p>
                 </div>
-                <div class="solution-card">
-                    <div class="solution-icon">
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Security Operations</h3>
+                    <p>Our Security Operations Center (SOC) provides round-the-clock monitoring, threat hunting, and incident response, so you are always protected.</p>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Expert Team</h3>
+                    <p>Work with a team of certified cybersecurity professionals who are up-to-date with the latest threat intelligence and defensive strategies.</p>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Strategic Partnership</h3>
+                    <p>We act as your trusted security partner, providing continuous guidance, strategic planning, and education to strengthen your long-term security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Cybersecurity Implementation Process</h2>
+                <p>A systematic, four-step process to assess, build, and maintain a robust and effective security program tailored to your unique needs.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step fade-in">
+                    <div class="process-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>Audit & Assessment</h3>
+                        <p>Evaluate your current security landscape, identify vulnerabilities, and define your business-specific security goals and requirements.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>Strategy & Planning</h3>
+                        <p>Develop a tailored cybersecurity strategy, including technology recommendations, policy creation, and a clear implementation roadmap.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="process-content">
+                        <h3>Implementation & Integration</h3>
+                        <p>Deploy security tools and solutions, integrate them seamlessly into your existing infrastructure, and conduct comprehensive testing and training.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-icon">
                         <i class="fas fa-eye"></i>
                     </div>
-                    <h3>Threat Detection & Response</h3>
-                    <p>24/7 security monitoring with AI-powered threat detection and rapid incident response capabilities.</p>
-                    <ul class="solution-features">
-                        <li><i class="fas fa-check"></i> Security Information & Event Management (SIEM)</li>
-                        <li><i class="fas fa-check"></i> Behavioral Analytics</li>
-                        <li><i class="fas fa-check"></i> Automated Threat Response</li>
-                        <li><i class="fas fa-check"></i> Forensics & Investigation</li>
-                    </ul>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-icon">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <h3>Data Protection</h3>
-                    <p>End-to-end encryption, data loss prevention, and backup solutions to safeguard critical information.</p>
-                    <ul class="solution-features">
-                        <li><i class="fas fa-check"></i> Data Encryption at Rest & Transit</li>
-                        <li><i class="fas fa-check"></i> Data Loss Prevention (DLP)</li>
-                        <li><i class="fas fa-check"></i> Automated Backup & Recovery</li>
-                        <li><i class="fas fa-check"></i> Data Classification & Governance</li>
-                    </ul>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-icon">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
-                    <h3>Identity & Access Management</h3>
-                    <p>Comprehensive user authentication, authorization, and access control to prevent unauthorized access.</p>
-                    <ul class="solution-features">
-                        <li><i class="fas fa-check"></i> Multi-Factor Authentication (MFA)</li>
-                        <li><i class="fas fa-check"></i> Single Sign-On (SSO)</li>
-                        <li><i class="fas fa-check"></i> Privileged Access Management</li>
-                        <li><i class="fas fa-check"></i> Zero Trust Architecture</li>
-                    </ul>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>Vulnerability Management</h3>
-                    <p>Regular security assessments, penetration testing, and vulnerability remediation to stay ahead of threats.</p>
-                    <ul class="solution-features">
-                        <li><i class="fas fa-check"></i> Automated Vulnerability Scanning</li>
-                        <li><i class="fas fa-check"></i> Penetration Testing</li>
-                        <li><i class="fas fa-check"></i> Security Code Review</li>
-                        <li><i class="fas fa-check"></i> Compliance Auditing</li>
-                    </ul>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Security Awareness Training</h3>
-                    <p>Employee education and training programs to build a human firewall against social engineering attacks.</p>
-                    <ul class="solution-features">
-                        <li><i class="fas fa-check"></i> Phishing Simulation</li>
-                        <li><i class="fas fa-check"></i> Security Awareness Workshops</li>
-                        <li><i class="fas fa-check"></i> Policy Development</li>
-                        <li><i class="fas fa-check"></i> Incident Response Training</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Compliance Section -->
-    <section class="compliance-section">
-        <div class="container">
-            <div class="compliance-content">
-                <div class="compliance-text">
-                    <h2>Regulatory Compliance & Standards</h2>
-                    <p>Ensure your business meets all Indian and international cybersecurity regulations with our comprehensive compliance management services.</p>
-                    <p>Our experts help you navigate complex regulatory requirements including GDPR, ISO 27001, SOC 2, and Indian data protection laws while maintaining operational efficiency.</p>
-                </div>
-                <div class="compliance-standards">
-                    <div class="standard-item">
-                        <i class="fas fa-certificate"></i>
-                        <h4>ISO 27001</h4>
-                        <p>Information Security Management</p>
-                    </div>
-                    <div class="standard-item">
-                        <i class="fas fa-shield-alt"></i>
-                        <h4>SOC 2</h4>
-                        <p>Security & Availability</p>
-                    </div>
-                    <div class="standard-item">
-                        <i class="fas fa-globe"></i>
-                        <h4>GDPR</h4>
-                        <p>Data Protection Regulation</p>
-                    </div>
-                    <div class="standard-item">
-                        <i class="fas fa-flag"></i>
-                        <h4>Indian PDPB</h4>
-                        <p>Personal Data Protection Bill</p>
+                    <div class="process-content">
+                        <h3>Continuous Monitoring & Support</h3>
+                        <p>Provide ongoing management, 24/7 threat monitoring, regular reporting, and continuous improvement to adapt to new threats.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section class="pricing-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Cybersecurity Packages</h2>
-                <p>Choose the security package that best protects your business assets and data</p>
-            </div>
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="plan-name">Essential Security</div>
-                    <div class="plan-price">₹35,000</div>
-                    <div class="plan-period">per month</div>
-                    <ul class="plan-features">
-                        <li>Basic Firewall Management <span class="feature-check">✓</span></li>
-                        <li>Antivirus & Anti-malware <span class="feature-check">✓</span></li>
-                        <li>Email Security <span class="feature-check">✓</span></li>
-                        <li>Monthly Vulnerability Scans <span class="feature-check">✓</span></li>
-                        <li>Security Awareness Training <span class="feature-check">✓</span></li>
-                        <li>Up to 25 Users <span class="feature-check">✓</span></li>
-                    </ul>
-                    <a href="index.html#contact" class="btn-primary">Get Started</a>
-                </div>
-                <div class="pricing-card featured">
-                    <div class="plan-name">Advanced Protection</div>
-                    <div class="plan-price">₹85,000</div>
-                    <div class="plan-period">per month</div>
-                    <ul class="plan-features">
-                        <li>24/7 SOC Monitoring <span class="feature-check">✓</span></li>
-                        <li>Advanced Threat Detection <span class="feature-check">✓</span></li>
-                        <li>Incident Response Services <span class="feature-check">✓</span></li>
-                        <li>Weekly Vulnerability Scans <span class="feature-check">✓</span></li>
-                        <li>Compliance Management <span class="feature-check">✓</span></li>
-                        <li>Data Loss Prevention <span class="feature-check">✓</span></li>
-                        <li>Up to 100 Users <span class="feature-check">✓</span></li>
-                    </ul>
-                    <a href="index.html#contact" class="btn-primary">Get Started</a>
-                </div>
-                <div class="pricing-card">
-                    <div class="plan-name">Enterprise Shield</div>
-                    <div class="plan-price">₹2,50,000</div>
-                    <div class="plan-period">per month</div>
-                    <ul class="plan-features">
-                        <li>Complete Security Operations Center <span class="feature-check">✓</span></li>
-                        <li>AI-Powered Threat Hunting <span class="feature-check">✓</span></li>
-                        <li>Dedicated Security Team <span class="feature-check">✓</span></li>
-                        <li>Daily Vulnerability Assessments <span class="feature-check">✓</span></li>
-                        <li>Red Team Exercises <span class="feature-check">✓</span></li>
-                        <li>Zero Trust Implementation <span class="feature-check">✓</span></li>
-                        <li>Unlimited Users <span class="feature-check">✓</span></li>
-                    </ul>
-                    <a href="index.html#contact" class="btn-primary">Contact Sales</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
             <div class="cta-content">
-                <h2>Don't Wait for a Breach to Happen</h2>
-                <p>Get a comprehensive security assessment and protect your business from cyber threats today.</p>
-                <a href="index.html#contact" class="btn-primary">Get Free Security Assessment</a>
+                <h2>Protect Your Business from Modern Threats</h2>
+                <p>Don't wait for a breach to happen. Get a free security audit and a customized plan to secure your infrastructure, data, and reputation. Our experts are ready to help.</p>
+                <div class="cta-buttons">
+                    <a href="index.html#contact" class="cta-btn">
+                        <i class="fas fa-shield-virus"></i> Get a Free Security Audit
+                    </a>
+                    <a href="index.html#contact" class="cta-btn secondary">
+                        <i class="fas fa-phone"></i> Schedule a Consultation
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>Cloudrigade Technologies</h3>
-                    <p>Empowering businesses across India with cutting-edge cloud solutions and digital transformation services.</p>
+                    <p>Empowering businesses across India with cutting-edge cloud solutions and digital transformation services. Where cloud meets confidence.</p>
+                    <div class="address-box">
+                        <div class="address-header">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" class="india-flag" alt="India Flag" />
+                            India Headquarters:
+                        </div>
+                        <div>
+                            C/O ASHOK, SRIRAMPANDITH 269<br />
+                            ADDIGANAHALLI, Yelahanka Rajanakunte,<br />
+                            Bangalore North - 560064, Karnataka, India
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=13.17294227119414,77.5670985301588" target="_blank" class="map-link">
+                            🚗 <strong>Get Directions</strong>
+                        </a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://cloudrigade.hi.link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://cloudrigade.hi.link" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/+918553984430" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
                 </div>
                 <div class="footer-section">
                     <h3>Services</h3>
                     <ul>
-                        <li><a href="cloud-migration.html">Cloud Migration</a></li>
-                        <li><a href="cybersecurity.html">Cybersecurity</a></li>
-                        <li><a href="devops.html">DevOps & Automation</a></li>
-                        <li><a href="data-analytics.html">Data Analytics</a></li>
-                        <li><a href="digital-transformation.html">Digital Transformation</a></li>
-                        <li><a href="it-support.html">24/7 Support</a></li>
+                        <li><a href="cloud.html">Cloud Migration & Management</a></li>
+                        <li><a href="cybersecurity.html">Cybersecurity Solutions</a></li>
+                        <li><a href="devops-fintech.html">DevOps & Automation</a></li>
+                        <li><a href="Data.html">Data Analytics & AI</a></li>
+                        <li><a href="Digital.html">Digital Transformation</a></li>
+                        <li><a href="IT-Enabled Services.html">24/7 IT Support</a></li>
+                        <li><a href="index.html#services">Management Games (Coming Soon)</a></li>
+                        <li><a href="index.html#services">AION Software Suite (Coming Soon)</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h3>Contact</h3>
+                    <h3>Company</h3>
                     <ul>
-                        <li>Phone: +91 80-4567-8901</li>
-                        <li>Email: info@cloudrigade.tech</li>
-                        <li>Address: Brigade Road, Bangalore</li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
                     </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><strong>Phone:</strong> +91 8553984430</p>
+                    <p><strong>Email:</strong> info@cloudrigade.com</p>
+                    <p><strong>Sales:</strong> sales@cloudrigade.com</p>
+                    <p><strong>Support:</strong> support@cloudrigade.com</p>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem; color: #FF1493;">Business Hours</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Monday - Friday: 9:00 AM - 7:00 PM</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Saturday: 10:00 AM - 4:00 PM</p>
+                        <p style="font-size: 0.9rem; color: #FF1493; font-weight: 600;">24/7 Emergency Support Available</p>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Cloudrigade Technologies Pvt Ltd. All rights reserved.</p>
+                <p>© 2025 Cloudrigade Technologies Pvt. Ltd. All rights reserved. | CIN: U62099KA2025PTC199458 | Designed with ❤️ in India</p>
             </div>
         </div>
     </footer>
 
+    <a href="https://wa.me/918553984430" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Mobile dropdown for services
+        document.querySelector('.services-dropdown').addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                document.querySelector('.services-dropdown').classList.toggle('show-dropdown');
+            }
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -943,20 +1359,28 @@
                         behavior: 'smooth',
                         block: 'start'
                     });
+                    navMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
                 }
             });
         });
 
-        // Header background on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-                header.style.boxShadow = '0 2px 30px rgba(27, 41, 81, 0.2)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = '0 2px 30px rgba(27, 41, 81, 0.15)';
-            }
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
         });
     </script>
 </body>
