@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Cloud Migration & Managed Services - Cloudrigade Technologies</title>
+    <meta name="description" content="Unlock agility and scale with Cloudrigade's end-to-end cloud migration and management services. We ensure a seamless, secure, and cost-optimized transition to AWS, Azure, and GCP.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1B2951;
+            --secondary-blue: #2B3E75;
+            --accent-pink: #FF1493;
+            --bright-blue: #00BFFF;
+            --brand-gradient: linear-gradient(135deg, #FF1493, #00BFFF);
+            --accent-gradient: linear-gradient(135deg, #FF1493, #FF6B9D);
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --text-gray: #6C757D;
+            --border-gray: #E9ECEF;
+            --success-green: #28a745;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--primary-blue);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .custom-logo {
+            height: 75px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-pink);
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 300px;
+            border-radius: 12px;
+            border: 1px solid var(--border-gray);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            padding: 1rem 0;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--light-gray);
+            color: var(--accent-pink);
+            border-left-color: var(--accent-pink);
+        }
+
+        .dropdown-menu .coming-soon {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            opacity: 0.8;
+            position: relative;
+        }
+        
+        .dropdown-menu .coming-soon:hover {
+            color: var(--accent-pink);
+            opacity: 1;
+            background: rgba(255, 20, 147, 0.05);
+        }
+        
+        .dropdown-menu .coming-soon::after {
+            content: "SOON";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #ff6b35, #0066cc);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: var(--brand-gradient);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, 
+                rgba(27, 41, 81, 0.95) 0%, 
+                rgba(43, 62, 117, 0.95) 50%, 
+                rgba(233, 30, 99, 0.85) 100%),
+                url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 160px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            background: var(--brand-gradient);
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            color: var(--white);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Service Overview Section */
+        .service-overview {
+            padding: 120px 0;
+            background: var(--white);
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .overview-text h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .overview-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 2rem;
+            padding-left: 0;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(8px);
+            background: rgba(255, 20, 147, 0.05);
+        }
+
+        .benefits-list i {
+            color: var(--success-green);
+            font-size: 1.2rem;
+            width: 20px;
+            margin-top: 4px; 
+        }
+
+        .overview-visual {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .overview-visual::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cloud-grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M 15 0 L 0 0 0 15" fill="none" stroke="rgba(255,20,147,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23cloud-grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cloud-platforms {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .platform-item {
+            background: var(--white);
+            padding: 2rem 1rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--accent-pink);
+        }
+        .platform-item:hover {
+            transform: translateY(-8px);
+        }
+        .platform-item:nth-child(2) { border-left-color: #00BFFF; }
+        .platform-item:nth-child(3) { border-left-color: #28a745; }
+        .platform-item i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-pink);
+        }
+        .platform-item:nth-child(2) i { color: #00BFFF; }
+        .platform-item:nth-child(3) i { color: #28a745; }
+        .platform-item h5 {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Comprehensive Services Section */
+        .comprehensive-services {
+            padding: 120px 0;
+            background: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-gray);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--brand-gradient);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 20, 147, 0.2);
+        }
+
+        .service-card > i { 
+            font-size: 3.5rem;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        .service-features i {
+            color: var(--accent-pink);
+            font-size: 0.8rem;
+            width: 12px;
+            margin-top: 6px;
+        }
+
+        /* Process Section Styles */
+        .process {
+            padding: 120px 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-step {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        .process-step:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 20, 147, 0.2);
+        }
+        .process-step::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            border: 3px solid var(--white);
+        }
+        .process-step i {
+            font-size: 2.5rem;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 2rem 0 1.5rem;
+        }
+        .process-step h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+        .process-step p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 120px 0;
+            background: var(--light-gray);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-gray);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 20, 147, 0.2);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-pink);
+            border-width: 2px;
+            transform: scale(1.02);
+        }
+
+        .pricing-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-gradient);
+            color: var(--white);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .plan-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+        .plan-icon i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+        .plan-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+        .plan-description {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            min-height: 40px; 
+        }
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+            text-align: left;
+            padding-left: 0;
+            flex-grow: 1; 
+        }
+        .plan-features li {
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 1rem;
+            border-bottom: 1px solid var(--border-gray);
+        }
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        .plan-features i {
+            color: var(--success-green);
+            font-size: 1rem;
+            width: 16px;
+            margin-top: 4px;
+        }
+        .plan-btn {
+            background: var(--brand-gradient);
+            color: var(--white);
+            padding: 16px 32px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: auto; 
+        }
+        .plan-btn:hover {
+            transform: translateY(-2px);
+            color: var(--white);
+            text-decoration: none;
+        }
+        .plan-btn.secondary {
+             background: transparent;
+             border: 2px solid var(--accent-pink);
+             color: var(--accent-pink);
+        }
+        .plan-btn.secondary:hover {
+            background: var(--accent-pink);
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cta-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23cta-grid)"/></svg>');
+            opacity: 0.3;
+        }
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+        .cta-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #111;
+            color: #eee;
+            font-family: 'Inter', sans-serif;
+            padding: 60px 0 40px;
+        }
+        footer a {
+            color: #eee;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #FF1493;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .footer-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+            color: #FFFFFF;
+            font-size: 1.4rem;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .footer-section ul li a:hover {
+            color: #FF1493;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+        .address-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 25px;
+            border-radius: 16px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .india-flag {
+            width: 24px;
+            height: 16px;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+        .address-header {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FF1493;
+            font-size: 1.1rem;
+        }
+        .map-link {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FF1493, #0A1628);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .map-link:hover {
+            background: linear-gradient(135deg, #FF1493, #FF6B9D);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            background: linear-gradient(135deg, #FF1493, #0A1628);
+            border-color: #FF1493;
+            transform: translateY(-3px);
+        }
+        .social-links i {
+            font-size: 1.2rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content, .overview-content { gap: 3rem; }
+            .nav-menu { gap: 2rem; }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-toggle { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 91px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem 0;
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                border-top: 1px solid var(--border-gray);
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .nav-menu li {
+                margin: 0.5rem 0;
+                width: 100%;
+                text-align: center;
+            }
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                border: none;
+                background: var(--light-gray);
+                margin-top: 0.5rem;
+                padding: 0.5rem 0;
+                display: none;
+            }
+            .nav-item.mobile-dropdown-active .dropdown-menu { display: block; }
+            .dropdown-menu a {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+            .hero-content, .overview-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text p { font-size: 1.2rem; }
+            .hero-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+            .pricing-card.popular { transform: none; }
+            .section-header h2 { font-size: 2.2rem; }
+            .services-grid, .process-timeline { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-section { text-align: center; }
+            .social-links { justify-content: center; }
+            .service-overview, .comprehensive-services, .process, .pricing, .cta-section { padding: 80px 0; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .hero { padding: 140px 0 100px; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-text p { font-size: 1.1rem; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 1.8rem; }
+            .service-card, .pricing-card { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo-container" style="text-decoration: none;">
+                    <img src="logo.png" alt="Cloudrigade Technologies Logo" class="custom-logo">
+                    <div class="logo-text-container">
+                        <div class="logo-text">CLOUDRIGADE</div>
+                        <div class="logo-tagline">WHERE CLOUD MEETS CONFIDENCE</div>
+                    </div>
+                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li class="nav-item">
+                        <a href="index.html#services">Services <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="cloud-migration.html">Cloud Migration & Management</a>
+                            <a href="index.html#services">Managed IT Services</a>
+                            <a href="index.html#services">Cybersecurity Solutions</a>
+                            <a href="index.html#services">DevOps & Automation</a>
+                            <a href="index.html#services">Software Development</a>
+                            <a href="index.html#services">AI & Machine Learning</a>
+                            <a href="index.html#services" class="coming-soon">🎮 Management Games</a>
+                            <a href="index.html#services" class="coming-soon">🤖 AION Software Suite</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#pricing">Pricing</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html#contact" class="cta-button">Get Free Assessment</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Transform Your Business with Expert Cloud Solutions</h1>
+                    <p>Accelerate innovation with our comprehensive cloud migration, virtualization, and managed services. We deliver flexible, secure, and scalable cloud infrastructure tailored to your business needs.</p>
+                    <a href="#cta" class="btn-primary">Start Your Cloud Journey</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Cloud Migrations</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Uptime Guarantee</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Cost Reduction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-overview" id="overview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comprehensive Cloud Computing & Virtualization Solutions</h2>
+                <p>From strategic cloud planning to seamless migration and ongoing management, we provide end-to-end cloud services that drive digital transformation and business growth.</p>
+            </div>
+            <div class="overview-content">
+                <div class="overview-text fade-in">
+                    <h3>Your Trusted Cloud Transformation Partner</h3>
+                    <p>We specialize in architecting flexible, secure, and scalable cloud environments that adapt to your business needs. Our comprehensive approach ensures optimal performance, cost-efficiency, and regulatory compliance across all cloud platforms.</p>
+                    
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i>
+                            <div><strong>Multi-Cloud Architecture:</strong> Expert implementation of SaaS, PaaS, and IaaS environments tailored to your organizational requirements.</div>
+                        </li>
+                        <li><i class="fas fa-check-circle"></i>
+                            <div><strong>Advanced Virtualization:</strong> Container orchestration with Docker and Kubernetes for maximum scalability and efficiency.</div>
+                        </li>
+                         <li><i class="fas fa-check-circle"></i>
+                            <div><strong>Disaster Recovery Excellence:</strong> Strategic backup solutions and real-time recovery systems to minimize operational disruptions.</div>
+                        </li>
+                        <li><i class="fas fa-check-circle"></i>
+                            <div><strong>Seamless Cloud Migration:</strong> Zero-downtime migration between on-premise to cloud or cross-cloud platforms with performance optimization.</div>
+                        </li>
+                        <li><i class="fas fa-check-circle"></i>
+                            <div><strong>Intelligent Infrastructure Management:</strong> Automated provisioning, monitoring, and optimization of virtual machines and cloud resources.</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="overview-visual fade-in">
+                    <h4 style="margin-bottom: 2rem; color: var(--primary-blue); font-family: 'Poppins', sans-serif; font-size: 1.5rem; position: relative; z-index: 2;">Our Core Cloud Platforms</h4>
+                    <div class="cloud-platforms">
+                        <div class="platform-item">
+                            <i class="fab fa-aws"></i>
+                            <h5>Amazon Web Services</h5>
+                        </div>
+                        <div class="platform-item">
+                            <i class="fab fa-microsoft"></i>
+                            <h5>Microsoft Azure</h5>
+                        </div>
+                        <div class="platform-item">
+                            <i class="fab fa-google"></i>
+                            <h5>Google Cloud Platform</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comprehensive-services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Complete Cloud & Technology Stack</h2>
+                <p>Empowering your digital transformation with integrated cloud solutions, advanced development capabilities, and intelligent automation.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <i class="fas fa-cloud"></i>
+                    <h3>Cloud Architecture & Migration</h3>
+                    <p>Strategic cloud planning and seamless migration services designed for optimal performance and cost-efficiency.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-dot-circle"></i> Multi-cloud and hybrid cloud architecture design</li>
+                        <li><i class="fas fa-dot-circle"></i> Zero-downtime migration strategies</li>
+                        <li><i class="fas fa-dot-circle"></i> Performance optimization and cost management</li>
+                        <li><i class="fas fa-dot-circle"></i> Cloud-native application modernization</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <i class="fas fa-server"></i>
+                    <h3>Managed IT Services & Infrastructure</h3>
+                    <p>Comprehensive IT management solutions ensuring robust, scalable, and efficiently maintained technology infrastructure.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-dot-circle"></i> Strategic IT consulting and transformation planning</li>
+                        <li><i class="fas fa-dot-circle"></i> Infrastructure deployment and management</li>
+                        <li><i class="fas fa-dot-circle"></i> 24/7 proactive monitoring and support</li>
+                        <li><i class="fas fa-dot-circle"></i> Vendor management and platform integration</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <i class="fas fa-headset"></i>
+                    <h3>IT-Enabled Services (ITES)</h3>
+                    <p>Technology-powered business solutions driving operational efficiency and enhanced customer experiences.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-dot-circle"></i> 24/7 remote helpdesk and technical support</li>
+                        <li><i class="fas fa-dot-circle"></i> ERP & CRM implementation (SAP, Dynamics, Salesforce)</li>
+                        <li><i class="fas fa-dot-circle"></i> Digital workflow automation and optimization</li>
+                        <li><i class="fas fa-dot-circle"></i> Industry-specific solutions for various verticals</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity & Risk Management</h3>
+                    <p>Advanced security solutions protecting your digital assets with comprehensive threat detection and compliance management.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-dot-circle"></i> Real-time threat monitoring and incident response</li>
+                        <li><i class="fas fa-dot-circle"></i> Compliance management (GDPR, HIPAA, ISO 27001)</li>
+                        <li><i class="fas fa-dot-circle"></i> Vulnerability assessments and penetration testing</li>
+                        <li><i class="fas fa-dot-circle"></i> Identity management and endpoint security</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <i class="fas fa-code"></i>
+                    <h3>Software Engineering & Development</h3>
+                    <p>Custom software solutions built with modern technologies to solve complex business challenges and drive innovation.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-dot-circle"></i> Bespoke software development and modernization</li>
+                        <li><i class="fas fa-dot-circle"></i> Agile development methodology and lifecycle management</li>
+                        <li><i class="fas fa-dot-circle"></i> Cross-platform web and mobile applications</li>
+                        <li><i class="fas fa-dot-circle"></i> API development and third-party integrations</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI, Machine Learning & Innovation</h3>
+                    <p>Cutting-edge artificial intelligence solutions transforming business operations through intelligent automation and data insights.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-dot-circle"></i> AI-powered automation and process optimization</li>
+                        <li><i class="fas fa-dot-circle"></i> Machine learning model development and deployment</li>
+                        <li><i class="fas fa-dot-circle"></i> Blockchain solutions and smart contracts</li>
+                        <li><i class="fas fa-dot-circle"></i> Big data analytics and business intelligence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="migration-process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Proven Cloud Migration Methodology</h2>
+                <p>A structured approach ensuring successful cloud transformation with minimal risk and maximum value realization.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step fade-in" data-step="1">
+                    <i class="fas fa-search"></i>
+                    <h4>Assessment & Strategy</h4>
+                    <p>Comprehensive infrastructure audit, dependency mapping, and strategic roadmap development for optimal cloud architecture design.</p>
+                </div>
+                <div class="process-step fade-in" data-step="2">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h4>Architecture & Planning</h4>
+                    <p>Detailed cloud architecture design including security frameworks, network topology, and scalability planning for future growth.</p>
+                </div>
+                <div class="process-step fade-in" data-step="3">
+                    <i class="fas fa-rocket"></i>
+                    <h4>Migration & Implementation</h4>
+                    <p>Phased migration execution using automated tools, rigorous testing protocols, and minimal business disruption strategies.</p>
+                </div>
+                <div class="process-step fade-in" data-step="4">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Optimization & Management</h4>
+                    <p>Continuous performance monitoring, cost optimization, security governance, and 24/7 managed services for ongoing success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Flexible Cloud Solutions for Every Business</h2>
+                <p>Tailored engagement models designed to meet your unique requirements, scale, and budget across all cloud platforms.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <div class="plan-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="plan-name">Starter Cloud</div>
+                    <div class="plan-description">Perfect for SMBs beginning their cloud journey with essential migration services.</div>
+                    <div class="plan-price">Custom Quote</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Cloud readiness assessment and strategy</li>
+                        <li><i class="fas fa-check"></i> Migration of up to 10 workloads</li>
+                        <li><i class="fas fa-check"></i> Basic security configuration and monitoring</li>
+                        <li><i class="fas fa-check"></i> 30-day post-migration support</li>
+                        <li><i class="fas fa-check"></i> Cost monitoring and basic optimization</li>
+                        <li><i class="fas fa-check"></i> Single cloud platform setup</li>
+                    </ul>
+                    <a href="index.html#contact" class="plan-btn secondary">Get Started</a>
+                </div>
+                <div class="pricing-card popular fade-in">
+                    <div class="plan-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="plan-name">Business Pro</div>
+                    <div class="plan-description">Comprehensive cloud solutions for growing businesses with modernization needs.</div>
+                    <div class="plan-price">Custom Quote</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> <strong>Everything in Starter, plus:</strong></li>
+                        <li><i class="fas fa-check"></i> Application containerization and modernization</li>
+                        <li><i class="fas fa-check"></i> Advanced security and compliance setup</li>
+                        <li><i class="fas fa-check"></i> DevOps pipeline implementation</li>
+                        <li><i class="fas fa-check"></i> Multi-cloud architecture design</li>
+                        <li><i class="fas fa-check"></i> 90-day managed services included</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics and monitoring</li>
+                    </ul>
+                    <a href="index.html#contact" class="plan-btn">Get Quote</a>
+                </div>
+                <div class="pricing-card fade-in">
+                    <div class="plan-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="plan-name">Enterprise Plus</div>
+                    <div class="plan-description">Full-scale digital transformation for complex enterprise environments.</div>
+                    <div class="plan-price">Custom Quote</div>
+                    <ul class="plan-features">
+                         <li><i class="fas fa-check"></i> <strong>Everything in Business Pro, plus:</strong></li>
+                        <li><i class="fas fa-check"></i> Complete datacenter migration strategy</li>
+                        <li><i class="fas fa-check"></i> Hybrid and multi-cloud orchestration</li>
+                        <li><i class="fas fa-check"></i> Enterprise governance and Center of Excellence</li>
+                        <li><i class="fas fa-check"></i> Advanced DR and business continuity planning</li>
+                        <li><i class="fas fa-check"></i> Dedicated cloud architect and program manager</li>
+                        <li><i class="fas fa-check"></i> 24/7 managed services and support</li>
+                    </ul>
+                    <a href="index.html#contact" class="plan-btn secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Accelerate Your Digital Transformation?</h2>
+                <p>Join hundreds of businesses that have successfully transformed with our cloud solutions. Schedule a free consultation to discover how we can optimize your infrastructure, reduce costs, and drive innovation.</p>
+                <a href="index.html#contact" class="btn-primary">Schedule Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cloudrigade Technologies</h3>
+                    <p>Empowering businesses across India with cutting-edge cloud solutions and digital transformation services. Where cloud meets confidence.</p>
+                    
+                    <div class="address-box">
+                        <div class="address-header">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" class="india-flag" alt="India Flag" />
+                            India Headquarters:
+                        </div>
+                        <div>
+                            C/O ASHOK, SRIRAMPANDITH 269<br />
+                            ADDIGANAHALLI, Yelahanka Rajanakunte,<br />
+                            Bangalore North - 560064, Karnataka, India
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=13.17294227119414,77.5670985301588" target="_blank" class="map-link">
+                            🚗 <strong>Get Directions</strong>
+                        </a>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/cloudrigade" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com/cloudrigade" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/cloudrigade" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/cloudrigade" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.youtube.com/@cloudrigade" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="cloud-migration.html">Cloud Migration & Management</a></li>
+                        <li><a href="index.html#services">Managed IT Services</a></li>
+                        <li><a href="index.html#services">Cybersecurity Solutions</a></li>
+                        <li><a href="index.html#services">Software Development</a></li>
+                        <li><a href="index.html#services">AI & Machine Learning</a></li>
+                        <li><a href="index.html#services">IT-Enabled Services</a></li>
+                        <li><a href="index.html#services">Management Games (Soon)</a></li>
+                        <li><a href="index.html#services">AION Software Suite (Soon)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="index.html#process">Our Process</a></li>
+                        <li><a href="index.html#case-studies">Case Studies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                    <p><strong>Email:</strong> info@cloudrigade.com</p>
+                    <p><strong>Sales:</strong> sales@cloudrigade.com</p>
+                    <p><strong>Support:</strong> support@cloudrigade.com</p>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem; color: #FF1493;">Business Hours</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Monday - Friday: 9:00 AM - 7:00 PM</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Saturday: 10:00 AM - 4:00 PM</p>
+                        <p style="font-size: 0.9rem; color: #FF1493; font-weight: 600;">24/7 Emergency Support Available</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 Cloudrigade Technologies Pvt. Ltd. All rights reserved. | CIN: U72900KA2020PTC135678 | Designed with ❤️ in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const options = {
+                whatsapp: "+919876543210",
+                call_to_action: "Message us",
+                position: "right",
+            };
+            const proto = document.location.protocol, host = "getbutton.io", url = proto + "//static." + host;
+            const s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = url + '/widget-send-button/js/init.js';
+            s.onload = function () { WhWidgetSendButton.init(host, proto, options); };
+            const x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+        })();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle with dropdown support
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            const header = document.querySelector('header');
+
+            mobileToggle.addEventListener('click', () => {
+                const isMenuOpen = navMenu.classList.toggle('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.toggle('fa-bars', !isMenuOpen);
+                icon.classList.toggle('fa-times', isMenuOpen);
+
+                if (isMenuOpen) {
+                    const headerHeight = header.offsetHeight;
+                    navMenu.style.top = `${headerHeight}px`;
+                }
+            });
+
+            // Mobile dropdown toggle
+            document.querySelectorAll('.nav-item > a').forEach(link => {
+                const dropdown = link.nextElementSibling;
+                if (dropdown && dropdown.classList.contains('dropdown-menu')) {
+                    link.addEventListener('click', (e) => {
+                        if (window.innerWidth <= 768) {
+                            e.preventDefault();
+                            link.parentElement.classList.toggle('mobile-dropdown-active');
+                        }
+                    });
+                }
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href.length > 1) { 
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        const icon = mobileToggle.querySelector('i');
+                        icon.classList.add('fa-bars');
+                        icon.classList.remove('fa-times');
+                    }
+                });
+            });
+            
+            // Fade in animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Counter animation for stats
+            const animateCounters = () => {
+                const counters = document.querySelectorAll('.stat-number');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                    const increment = target / 50;
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = counter.textContent.replace(/[0-9]/g, '').includes('%') ? 
+                                target + '%' : target + '+';
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current) + 
+                                (counter.textContent.includes('%') ? '%' : '+');
+                        }
+                    }, 50);
+                });
+            };
+
+            // Trigger counter animation when stats section is visible
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            });
+
+            const statsSection = document.querySelector('.hero-stats');
+            if (statsSection) {
+                statsObserver.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>
