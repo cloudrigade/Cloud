@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="shortcut icon" href="favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
-<link rel="manifest" href="site.webmanifest" />
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="site.webmanifest" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cloudrigade Technologies - Transform Your Business with Expert IT Solutions</title>
@@ -525,7 +525,7 @@
 
         .value-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Reduced min-width for mobile */
             gap: 2.5rem;
         }
 
@@ -588,7 +588,7 @@
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Reduced for mobile */
             gap: 3rem;
         }
 
@@ -771,7 +771,7 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Reduced for mobile */
             gap: 2.5rem;
             margin-top: 3rem;
         }
@@ -1387,7 +1387,7 @@
 
         .innovation-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjusted for mobile */
             gap: 2.5rem;
             margin-bottom: 3rem;
         }
@@ -1518,26 +1518,27 @@
             transform: translateY(0);
         }
 
-        /* Mobile Responsive */
+        /* Mobile Responsive Fixes */
         @media (max-width: 768px) {
             .mobile-menu-toggle {
                 display: block;
             }
 
             .nav-menu {
-                position: fixed;
-                top: 100%;
+                position: absolute; /* Changed from fixed to absolute for better positioning under header */
+                top: 100%; /* Positions right below header */
                 left: 0;
                 width: 100%;
                 background: var(--white);
                 flex-direction: column;
                 padding: 2rem 0;
                 /* Removed box-shadow */
-                transform: translateY(-100%);
+                transform: translateY(-10%); /* Slight adjustment for smooth transition */
                 opacity: 0;
                 visibility: hidden;
                 transition: all 0.3s ease;
                 border-top: 1px solid var(--border-gray);
+                z-index: 999; /* Ensure it's above other content */
             }
 
             .nav-menu.active {
@@ -1548,6 +1549,7 @@
 
             .nav-menu li {
                 margin: 0.5rem 0;
+                text-align: center; /* Center menu items on mobile */
             }
 
             .dropdown {
@@ -1560,11 +1562,15 @@
                 border-radius: 8px;
                 margin: 10px 20px;
                 min-width: auto;
-                display: none;
+                display: none; /* Hidden by default */
             }
 
-            .services-dropdown.show-dropdown .dropdown {
-                display: block;
+            .services-dropdown.active .dropdown {
+                display: block; /* Show when active class is toggled via JS */
+            }
+
+            .hero {
+                background-attachment: scroll; /* Fix performance on mobile */
             }
 
             .hero-content {
@@ -1680,6 +1686,14 @@
             .pricing-card {
                 padding: 2rem;
             }
+
+            /* Prevent overflow in contact items */
+            .contact-item {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -1690,7 +1704,7 @@
             <nav class="nav-container">
                 <div class="logo-container">
                     <!-- Your Custom Logo - Replace 'logo.png' with your actual logo file name -->
-                    <img src="logo.png" alt="Cloudrigade Technologies Logo" class="custom-logo">
+                    <img src="logo.png" alt="Cloudrigade Technologies Logo" class="custom-logo" loading="lazy">
                     
                     <div class="logo-text-container">
                         <div class="logo-text">CLOUDRIGADE</div>
@@ -1702,10 +1716,10 @@
                     <li class="services-dropdown">
                         <a href="#services">Services <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
                         <div class="dropdown">
-                            <a href="cloud.html"><i class="fas fa-cloud"></i> Cloud Migration & Management</a>
+                            <a href="cloud.html"><i class="fas fa-cloud"></i> Cloud Migration &amp; Management</a>
                             <a href="cybersecurity.html"><i class="fas fa-shield-alt"></i> Cybersecurity Solutions</a>
-                            <a href="devops-fintech.html"><i class="fas fa-code-branch"></i> DevOps & Automation</a>
-                            <a href="Data.html"><i class="fas fa-chart-line"></i> Data Analytics & AI</a>
+                            <a href="devops-fintech.html"><i class="fas fa-code-branch"></i> DevOps &amp; Automation</a>
+                            <a href="Data.html"><i class="fas fa-chart-line"></i> Data Analytics &amp; AI</a>
                             <a href="Digital.html"><i class="fas fa-mobile-alt"></i> Digital Transformation</a>
                             <a href="IT-Enabled Services.html"><i class="fas fa-headset"></i> 24/7 IT Support</a>
                             <a href="#contact"><i class="fas fa-gamepad"></i> Management Games <span class="coming-soon-badge">Coming Soon</span></a>
@@ -1717,7 +1731,7 @@
                     <li><a href="#contact">Contact</a></li>
                     <li><a href="#contact" class="cta-button">Get Free Assessment</a></li>
                 </ul>
-                <button class="mobile-menu-toggle" id="mobileToggle">
+                <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Toggle mobile menu">
                     <i class="fas fa-bars"></i>
                 </button>
             </nav>
@@ -1816,7 +1830,7 @@
                     <div class="service-icon">
                         <i class="fas fa-cloud"></i>
                     </div>
-                    <h3>Cloud Migration & Management</h3>
+                    <h3>Cloud Migration &amp; Management</h3>
                     <p>Seamlessly migrate your infrastructure to AWS, Azure, or Google Cloud with zero downtime. Our experts handle everything from planning to optimization.</p>
                     <a href="cloud.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
@@ -1832,7 +1846,7 @@
                     <div class="service-icon">
                         <i class="fas fa-code-branch"></i>
                     </div>
-                    <h3>DevOps & Automation</h3>
+                    <h3>DevOps &amp; Automation</h3>
                     <p>Streamline your development pipeline with CI/CD implementation, infrastructure as code, and automated testing frameworks.</p>
                     <a href="devops-fintech.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
@@ -1840,7 +1854,7 @@
                     <div class="service-icon">
                         <i class="fas fa-chart-line"></i>
                     </div>
-                    <h3>Data Analytics & AI</h3>
+                    <h3>Data Analytics &amp; AI</h3>
                     <p>Transform your data into actionable insights with machine learning models, business intelligence dashboards, and predictive analytics.</p>
                     <a href="Data.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
@@ -1874,7 +1888,6 @@
                     </div>
                     <a href="#contact" class="service-link">Get Early Access <i class="fas fa-arrow-right"></i></a>
                 </div>
-
                 <div class="service-card fade-in" style="position: relative;">
                     <div class="service-icon">
                         <i class="fas fa-brain"></i>
@@ -1907,7 +1920,6 @@
                                 <a href="#contact" class="innovation-btn games">Get Notified</a>
                             </div>
                         </div>
-
                         <div class="innovation-card">
                             <div class="innovation-card-header">
                                 <i class="fas fa-brain"></i>
@@ -1948,7 +1960,7 @@
                         <i class="fas fa-comments"></i>
                     </div>
                     <div class="process-content">
-                        <h3>Discovery & Consultation</h3>
+                        <h3>Discovery &amp; Consultation</h3>
                         <p>We begin by understanding your business goals, challenges, and requirements through in-depth consultations. This allows us to map out a clear strategy for success.</p>
                     </div>
                 </div>
@@ -1957,7 +1969,7 @@
                         <i class="fas fa-pencil-ruler"></i>
                     </div>
                     <div class="process-content">
-                        <h3>Strategy & Design</h3>
+                        <h3>Strategy &amp; Design</h3>
                         <p>Our experts design a bespoke solution architecture, creating a detailed project plan, timeline, and cost estimate. We focus on creating scalable, secure, and efficient systems.</p>
                     </div>
                 </div>
@@ -1966,7 +1978,7 @@
                         <i class="fas fa-cogs"></i>
                     </div>
                     <div class="process-content">
-                        <h3>Implementation & Migration</h3>
+                        <h3>Implementation &amp; Migration</h3>
                         <p>Our certified engineers execute the plan, whether it involves cloud migration, software development, or security implementation. We ensure minimal disruption to your operations.</p>
                     </div>
                 </div>
@@ -1975,7 +1987,7 @@
                         <i class="fas fa-rocket"></i>
                     </div>
                     <div class="process-content">
-                        <h3>Deployment & Optimization</h3>
+                        <h3>Deployment &amp; Optimization</h3>
                         <p>After rigorous testing, we deploy the solution. Our job doesn't end there; we continuously monitor and optimize for performance, security, and cost-effectiveness.</p>
                     </div>
                 </div>
@@ -1998,7 +2010,7 @@
                         <i class="fas fa-rocket"></i>
                     </div>
                     <div class="plan-name">Starter</div>
-                    <div class="plan-description">Perfect for small businesses & startups</div>
+                    <div class="plan-description">Perfect for small businesses &amp; startups</div>
                     
                     <div class="service-tags">
                         <span class="service-tag">Cloud</span>
@@ -2020,7 +2032,6 @@
                     
                     <a href="#contact" class="plan-btn">Get Started</a>
                 </div>
-
                 <!-- Professional Package -->
                 <div class="pricing-card popular fade-in">
                     <div class="plan-icon">
@@ -2071,334 +2082,342 @@
                     
                     <ul class="plan-features">
                         <li><i class="fas fa-check"></i> Multi-Cloud Architecture</li>
-                        <li><i class="fas fa-check"></i> Enterprise DevOps & CI/CD</li>
+                        <li><i class="fas fa-check"></i> Enterprise DevOps &amp; CI/CD</li>
                         <li><i class="fas fa-check"></i> Custom Application Development</li>
-                        <li><i class="fas fa-check"></i> Enterprise Security & Compliance</li>
-                        <li><i class="fas fa-check"></i> AI/ML & Data Analytics</li>
+                        <li><i class="fas fa-check"></i> Enterprise Security &amp; Compliance</li>
+                        <li><i class="fas fa-check"></i> AI/ML &amp; Data Analytics</li>
                         <li><i class="fas fa-check"></i> Full IT Infrastructure Management</li>
-                        <li><i class="fas fa-check"></i>  Users & Resources</li>
+                        <li><i class="fas fa-check"></i> Unlimited Users &amp; Resources</li>
                     </ul>
                     
                     <a href="#contact" class="plan-btn secondary">Contact Sales</a>
                 </div>
             </div>
 
-           <!-- Service Domain Breakdown -->
-<div class="service-domains">
-    <h3>All Plans Include Our Core Service Domains</h3>
-    <div class="domains-grid">
-        <div class="domain-card">
-            <i class="fas fa-cloud"></i>
-            <h4>Cloud Services</h4>
-            <p>AWS, Azure, GCP Migration & Management</p>
-        </div>
-        <div class="domain-card">
-            <i class="fas fa-shield-alt"></i>
-            <h4>Cybersecurity</h4>
-            <p>Advanced Threat Protection & Compliance</p>
-        </div>
-        <div class="domain-card">
-            <i class="fas fa-code-branch"></i>
-            <h4>DevOps</h4>
-            <p>CI/CD, Infrastructure as Code</p>
-        </div>
-        <div class="domain-card">
-            <i class="fas fa-laptop-code"></i>
-            <h4>Development</h4>
-            <p>Custom Software & Web Applications</p>
-        </div>
-        <div class="domain-card">
-            <i class="fas fa-cogs"></i>
-            <h4>Automation</h4>
-            <p>Process Automation & AI Integration</p>
-        </div>
-        <div class="domain-card">
-            <i class="fas fa-headset"></i>
-            <h4>Managed IT</h4>
-            <p>24/7 Support & Infrastructure Management</p>
-        </div>
-    </div>
-</div>
+            <!-- Service Domain Breakdown -->
+            <div class="service-domains">
+                <h3>All Plans Include Our Core Service Domains</h3>
+                <div class="domains-grid">
+                    <div class="domain-card">
+                        <i class="fas fa-cloud"></i>
+                        <h4>Cloud Services</h4>
+                        <p>AWS, Azure, GCP Migration &amp; Management</p>
+                    </div>
+                    <div class="domain-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Cybersecurity</h4>
+                        <p>Advanced Threat Protection &amp; Compliance</p>
+                    </div>
+                    <div class="domain-card">
+                        <i class="fas fa-code-branch"></i>
+                        <h4>DevOps</h4>
+                        <p>CI/CD, Infrastructure as Code</p>
+                    </div>
+                    <div class="domain-card">
+                        <i class="fas fa-laptop-code"></i>
+                        <h4>Development</h4>
+                        <p>Custom Software &amp; Web Applications</p>
+                    </div>
+                    <div class="domain-card">
+                        <i class="fas fa-cogs"></i>
+                        <h4>Automation</h4>
+                        <p>Process Automation &amp; AI Integration</p>
+                    </div>
+                    <div class="domain-card">
+                        <i class="fas fa-headset"></i>
+                        <h4>Managed IT</h4>
+                        <p>24/7 Support &amp; Infrastructure Management</p>
+                    </div>
+                </div>
+            </div>
 
-<!-- Call to Action -->
-<div class="cta-section">
-    <h3>Need a Custom Solution?</h3>
-    <p>Every business is unique. Let's discuss your specific requirements and create a tailored package that perfectly fits your needs and budget.</p>
-    <a href="#contact" class="cta-btn">
-        <i class="fas fa-phone"></i> Get Free Consultation
+            <!-- Call to Action -->
+            <div class="cta-section">
+                <h3>Need a Custom Solution?</h3>
+                <p>Every business is unique. Let's discuss your specific requirements and create a tailored package that perfectly fits your needs and budget.</p>
+                <a href="#contact" class="cta-btn">
+                    <i class="fas fa-phone"></i> Get Free Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ready to Transform Your Business?</h2>
+                <p>Get in touch with our experts for a free consultation and discover how Cloudrigade can accelerate your digital transformation journey.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div><strong>Phone</strong> +91 85539 84430<br></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email</strong> info@cloudrigade.com<br></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong><br>
+                            C/O ASHOK, SRIRAMPANDITH 269<br>
+                            ADDIGANAHALLI, Yelahanka Rajanakunte<br>
+                            Bangalore North - 560064, Karnataka, India
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Business Hours</strong><br>
+                            Monday - Friday: 9:00 AM - 7:00 PM<br>
+                            Saturday: 10:00 AM - 4:00 PM<br>
+                            24/7 Emergency Support Available
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
+                    <form id="contactForm" action="https://formspree.io/f/movlzrbo" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="cloud-migration">Cloud Migration</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="devops">DevOps &amp; Automation</option>
+                                <option value="data-analytics">Data Analytics &amp; AI</option>
+                                <option value="digital-transformation">Digital Transformation</option>
+                                <option value="support">24/7 IT Support</option>
+                                <option value="management-games-beta">🎮 Management Games (Beta Access)</option>
+                                <option value="aion-ai-pioneers">🤖 AION Software (AI Pioneers)</option>
+                                <option value="innovation-consultation">Innovation Lab Consultation</option>
+                                <option value="consultation">Free Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project requirements..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cloudrigade Technologies</h3>
+                    <p>Empowering businesses across India with cutting-edge cloud solutions and digital transformation services. Where cloud meets confidence.</p>
+                    <div class="address-box">
+                        <div class="address-header">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" class="india-flag" alt="India Flag" loading="lazy" />
+                            India Headquarters:
+                        </div>
+                        <div>
+                            C/O ASHOK, SRIRAMPANDITH 269<br />
+                            ADDIGANAHALLI, Yelahanka Rajanakunte,<br />
+                            Bangalore North - 560064, Karnataka, India
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=13.17294227119414,77.5670985301588" target="_blank" class="map-link">
+                            🚗 <strong>Get Directions</strong>
+                        </a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://cloudrigade.hi.link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://cloudrigade.hi.link" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/+918553984430" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="cloud.html">Cloud Migration &amp; Management</a></li>
+                        <li><a href="cybersecurity.html">Cybersecurity Solutions</a></li>
+                        <li><a href="devops-fintech.html">DevOps &amp; Automation</a></li>
+                        <li><a href="Data.html">Data Analytics &amp; AI</a></li>
+                        <li><a href="Digital.html">Digital Transformation</a></li>
+                        <li><a href="IT-Enabled Services.html">24/7 IT Support</a></li>
+                        <li><a href="#services">Management Games (Coming Soon)</a></li>
+                        <li><a href="#services">AION Software Suite (Coming Soon)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><strong>Phone:</strong> +91 8553984430</p>
+                    <p><strong>Email:</strong> info@cloudrigade.com</p>
+                    <p><strong>Sales:</strong> sales@cloudrigade.com</p>
+                    <p><strong>Support:</strong> support@cloudrigade.com</p>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem; color: #FF1493;">Business Hours</h4>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Monday - Friday: 9:00 AM - 7:00 PM</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Saturday: 10:00 AM - 4:00 PM</p>
+                        <p style="font-size: 0.9rem; color: #FF1493; font-weight: 600;">24/7 Emergency Support Available</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cloudrigade Technologies Pvt. Ltd. All rights reserved. | CIN: U62099KA2025PTC199458 | Designed with ❤️ in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Widget -->
+    <a href="https://wa.me/918553984430" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-text">WhatsApp Us</span>
     </a>
-</div>
-</div>
-</section>
 
-<!-- Contact Section -->
-<section class="contact" id="contact">
-    <div class="container">
-        <div class="section-header">
-            <h2>Ready to Transform Your Business?</h2>
-            <p>Get in touch with our experts for a free consultation and discover how Cloudrigade can accelerate your digital transformation journey.</p>
-        </div>
-        <div class="contact-content">
-            <div class="contact-info">
-                <h3>Get in Touch</h3>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <div><strong>Phone</strong> +91 85539 84430<br></div>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <div><strong>Email</strong> info@cloudrigade.com<br></div>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <strong>Address</strong><br>
-                        C/O ASHOK, SRIRAMPANDITH 269<br>
-                        ADDIGANAHALLI, Yelahanka Rajanakunte<br>
-                        Bangalore North - 560064, Karnataka, India
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-clock"></i>
-                    <div>
-                        <strong>Business Hours</strong><br>
-                        Monday - Friday: 9:00 AM - 7:00 PM<br>
-                        Saturday: 10:00 AM - 4:00 PM<br>
-                        24/7 Emergency Support Available
-                    </div>
-                </div>
-            </div>
-            <div class="contact-form">
-                <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
-                <form id="contactForm" action="https://formspree.io/f/movlzrbo" method="POST">
-                    <div class="form-group">
-                        <label for="name">Full Name *</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="company">Company Name</label>
-                        <input type="text" id="company" name="company">
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Phone Number *</label>
-                        <input type="tel" id="phone" name="phone" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="service">Service Interest</label>
-                        <select id="service" name="service">
-                            <option value="">Select a service</option>
-                            <option value="cloud-migration">Cloud Migration</option>
-                            <option value="cybersecurity">Cybersecurity</option>
-                            <option value="devops">DevOps & Automation</option>
-                            <option value="data-analytics">Data Analytics & AI</option>
-                            <option value="digital-transformation">Digital Transformation</option>
-                            <option value="support">24/7 IT Support</option>
-                            <option value="management-games-beta">🎮 Management Games (Beta Access)</option>
-                            <option value="aion-ai-pioneers">🤖 AION Software (AI Pioneers)</option>
-                            <option value="innovation-consultation">Innovation Lab Consultation</option>
-                            <option value="consultation">Free Consultation</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message *</label>
-                        <textarea id="message" name="message" placeholder="Tell us about your project requirements..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</section>
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        const servicesDropdown = document.querySelector('.services-dropdown');
 
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Cloudrigade Technologies</h3>
-                <p>Empowering businesses across India with cutting-edge cloud solutions and digital transformation services. Where cloud meets confidence.</p>
-                <div class="address-box">
-                    <div class="address-header">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" class="india-flag" alt="India Flag" />
-                        India Headquarters:
-                    </div>
-                    <div>
-                        C/O ASHOK, SRIRAMPANDITH 269<br />
-                        ADDIGANAHALLI, Yelahanka Rajanakunte,<br />
-                        Bangalore North - 560064, Karnataka, India
-                    </div>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=13.17294227119414,77.5670985301588" target="_blank" class="map-link">
-                        🚗 <strong>Get Directions</strong>
-                    </a>
-                </div>
-                <div class="social-links">
-                    <a href="https://cloudrigade.hi.link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://cloudrigade.hi.link" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/+918553984430" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h3>Services</h3>
-                <ul>
-                    <li><a href="cloud.html">Cloud Migration & Management</a></li>
-                    <li><a href="cybersecurity.html">Cybersecurity Solutions</a></li>
-                    <li><a href="devops-fintech.html">DevOps & Automation</a></li>
-                    <li><a href="Data.html">Data Analytics & AI</a></li>
-                    <li><a href="Digital.html">Digital Transformation</a></li>
-                    <li><a href="IT-Enabled Services.html">24/7 IT Support</a></li>
-                    <li><a href="#services">Management Games (Coming Soon)</a></li>
-                    <li><a href="#services">AION Software Suite (Coming Soon)</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Company</h3>
-                <ul>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <p><strong>Phone:</strong> +91 8553984430</p>
-                <p><strong>Email:</strong> info@cloudrigade.com</p>
-                <p><strong>Sales:</strong> sales@cloudrigade.com</p>
-                <p><strong>Support:</strong> support@cloudrigade.com</p>
-                <div style="margin-top: 1.5rem;">
-                    <h4 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem; color: #FF1493;">Business Hours</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Monday - Friday: 9:00 AM - 7:00 PM</p>
-                    <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">Saturday: 10:00 AM - 4:00 PM</p>
-                    <p style="font-size: 0.9rem; color: #FF1493; font-weight: 600;">24/7 Emergency Support Available</p>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 Cloudrigade Technologies Pvt. Ltd. All rights reserved. | CIN: U62099KA2025PTC199458 | Designed with ❤️ in India</p>
-        </div>
-    </div>
-</footer>
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
 
-<!-- WhatsApp Chat Widget -->
-<a href="https://wa.me/918553984430" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-whatsapp"></i>
-    <span class="whatsapp-text">WhatsApp Us</span>
-</a>
+        // Toggle dropdown on mobile (new JS for mobile dropdown)
+        servicesDropdown.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                e.preventDefault(); // Prevent default link behavior on mobile
+                servicesDropdown.classList.toggle('active');
+            }
+        });
 
-<script>
-    // Mobile menu toggle
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navMenu = document.getElementById('navMenu');
-    mobileToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        const icon = mobileToggle.querySelector('i');
-        icon.classList.toggle('fa-bars');
-        icon.classList.toggle('fa-times');
-    });
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                }
+            });
+        });
 
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Pricing card hover effects (fixed for consistency)
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('popular')) {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if (!card.classList.contains('popular')) {
+                    card.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+
+        // Reveal animations
+        const revealElements = document.querySelectorAll('.value-card, .service-card, .pricing-card');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // Contact form submission - handled by Formspree
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-                navMenu.classList.remove('active');
-                const icon = mobileToggle.querySelector('i');
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-times');
-            }
-        });
-    });
-
-    // Fade in animation on scroll
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
-    document.querySelectorAll('.fade-in').forEach(el => {
-        observer.observe(el);
-    });
-
-    // Pricing card hover effects
-    document.querySelectorAll('.pricing-card').forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            if (!card.classList.contains('popular')) {
-                card.style.transform = 'translateY(-10px) scale(1.02)';
-            }
-        });
-        card.addEventListener('mouseleave', () => {
-            if (!card.classList.contains('popular')) {
-                card.style.transform = 'translateY(-10px)';
-            }
-        });
-    });
-
-    // Add loading animation
-    window.addEventListener('load', () => {
-        document.body.style.opacity = '1';
-    });
-
-    // Reveal animations
-    const revealElements = document.querySelectorAll('.value-card, .service-card, .pricing-card');
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }, index * 100);
-            }
-        });
-    }, { threshold: 0.1 });
-    revealElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'all 0.6s ease';
-        revealObserver.observe(el);
-    });
-
-    // Contact form submission - handled by Formspree
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const submitBtn = this.querySelector('.submit-btn');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-        fetch(this.action, {
-            method: 'POST',
-            body: new FormData(this),
-            headers: {
-                'Accept': 'application/json'
-            }
-        }).then(response => {
-            if (response.ok) {
-                alert('Thank you for your message! Our team will get back to you within 24 hours.');
-                this.reset();
-            } else {
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    alert('Thank you for your message! Our team will get back to you within 24 hours.');
+                    this.reset();
+                } else {
+                    alert('Oops! There was a problem submitting your form');
+                }
+            }).catch(() => {
                 alert('Oops! There was a problem submitting your form');
-            }
-        }).catch(() => {
-            alert('Oops! There was a problem submitting your form');
-        }).finally(() => {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
+            }).finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            });
         });
-    });
-</script>
+    </script>
 </body>
 </html>
-
-
